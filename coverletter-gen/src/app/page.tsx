@@ -1,79 +1,54 @@
-import { SignInButton } from "@clerk/nextjs";
-import { Sparkles, FileText, Zap } from "lucide-react";
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
-      {/* Hero Section */}
-      <main className="container mx-auto px-4 py-20">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Logo/Brand */}
-          <div className="flex items-center justify-center gap-2 mb-8">
-            <Sparkles className="w-10 h-10 text-indigo-600" />
-            <h1 className="text-4xl font-bold text-gray-900">CoverLetterGen</h1>
-          </div>
+    <div className="flex flex-col items-center justify-center min-h-screen bg-slate-950 text-white selection:bg-purple-500/30">
+      <nav className="absolute top-0 w-full p-6 flex justify-between items-center max-w-7xl mx-auto">
+        <div className="font-bold text-2xl tracking-tighter">CoverGen</div>
+        <Link href="/sign-in">
+          <button className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors">
+            Sign In
+          </button>
+        </Link>
+      </nav>
 
-          {/* Hero Headline */}
-          <h2 className="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
-            Generate{" "}
-            <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Viral Cover Letters
-            </span>{" "}
-            in Seconds
-          </h2>
+      <main className="flex flex-col items-center gap-8 p-6 text-center max-w-4xl mt-20">
+        <div className="inline-flex items-center rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-sm font-medium text-purple-300 backdrop-blur-xl">
+          <span>🚀 New: AI Model V5 Released</span>
+        </div>
 
-          {/* Subheadline */}
-          <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
-            Land your dream job with AI-powered cover letters that stand out.
-            Personalized, professional, and ready in seconds.
-          </p>
+        <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white">
+          Generate <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">Viral</span> Cover Letters in Seconds
+        </h1>
 
-          {/* CTA Button */}
-          <SignInButton mode="modal">
-            <button className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center gap-2 mx-auto">
-              <Zap className="w-5 h-5" />
-              Get Started Free
+        <p className="text-lg md:text-xl text-slate-400 max-w-2xl leading-relaxed">
+          Stop wasting hours on applications. Our advanced AI analyzes your resume and job description to craft the perfect, personalized letter that gets you hired.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 mt-8">
+          <Link href="/dashboard">
+            <button className="px-8 py-4 text-lg font-bold rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 transition-all shadow-lg hover:shadow-purple-500/25 ring-offset-2 ring-offset-slate-950 focus:ring-2 focus:ring-purple-500">
+              Get Started for Free
             </button>
-          </SignInButton>
+          </Link>
+          <button className="px-8 py-4 text-lg font-bold rounded-full border border-slate-700 hover:bg-slate-800 transition-all text-slate-300">
+            View Live Demo
+          </button>
+        </div>
 
-          {/* Features */}
-          <div className="grid md:grid-cols-3 gap-8 mt-20">
-            <div className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mb-4 mx-auto">
-                <Sparkles className="w-6 h-6 text-indigo-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                AI-Powered
-              </h3>
-              <p className="text-gray-600">
-                Advanced AI analyzes your resume and job description to create
-                perfect cover letters
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4 mx-auto">
-                <Zap className="w-6 h-6 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Lightning Fast
-              </h3>
-              <p className="text-gray-600">
-                Generate professional cover letters in seconds, not hours
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mb-4 mx-auto">
-                <FileText className="w-6 h-6 text-indigo-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Save & Reuse
-              </h3>
-              <p className="text-gray-600">
-                All your cover letters are saved and accessible anytime
-              </p>
-            </div>
+        <div className="mt-20 w-full max-w-5xl rounded-xl border border-slate-800 bg-slate-900/50 shadow-2xl overflow-hidden backdrop-blur-sm">
+          <div className="p-4 border-b border-slate-800 flex gap-2">
+            <div className="w-3 h-3 rounded-full bg-red-500/50" />
+            <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
+            <div className="w-3 h-3 rounded-full bg-green-500/50" />
+          </div>
+          <div className="p-10 text-left font-mono text-sm text-slate-400">
+            <p className="text-purple-400">$ analyzing_resume.pdf...</p>
+            <p className="text-green-400">$ match_found: "Senior Developer"</p>
+            <p className="text-blue-400">$ generating_letter...</p>
+            <br />
+            <p className="text-slate-300">"Dear Hiring Manager,</p>
+            <p className="text-slate-300 mt-2">I was thrilled to discover the opening for the Senior Developer role..."</p>
           </div>
         </div>
       </main>
